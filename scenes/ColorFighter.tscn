@@ -1,0 +1,72 @@
+[gd_scene load_steps=10 format=3 uid="uid://2w36ib6s8jxd"]
+
+[ext_resource type="Texture2D" uid="uid://c8pg5o3r24x0d" path="res://assets/ColorFighter1Spritesheet.png" id="1_nxqte"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pfmw4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeenu"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(130, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa0cb"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(260, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_domx5"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(390, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r842r"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(520, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3i0tq"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(650, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alb7t"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(780, 0, 130, 170)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_76pbd"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeenu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa0cb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_domx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r842r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3i0tq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alb7t")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 12.0
+}]
+
+[node name="ColorFighter" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_pfmw4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(35, -80)
+sprite_frames = SubResource("SpriteFrames_76pbd")
+animation = &"new_animation"
