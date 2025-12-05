@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cnn4t2kcqh064"]
+[gd_scene load_steps=7 format=3 uid="uid://cnn4t2kcqh064"]
 
 [ext_resource type="Script" path="res://scenes/hersheymovement.gd" id="1_3obha"]
 [ext_resource type="Texture2D" uid="uid://c3n8a3n3vsn4y" path="res://assets/HersheyIdle3.png" id="1_ng3vj"]
@@ -6,10 +6,6 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_hb1ph"]
 atlas = ExtResource("1_ng3vj")
 region = Rect2(0, 0, 207, 291)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_niu4f"]
-atlas = ExtResource("1_ng3vj")
-region = Rect2(414, 0, 207, 291)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0tm6p"]
 atlas = ExtResource("1_ng3vj")
@@ -20,9 +16,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hb1ph")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_niu4f")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0tm6p")
@@ -42,7 +35,7 @@ script = ExtResource("1_3obha")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
 sprite_frames = SubResource("SpriteFrames_2ukht")
 autoplay = "default"
-frame_progress = 0.503654
+frame_progress = 0.474315
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 position = Vector2(-42, 134)

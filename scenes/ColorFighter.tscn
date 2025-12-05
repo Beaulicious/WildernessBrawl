@@ -1,8 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://2w36ib6s8jxd"]
+[gd_scene load_steps=14 format=3 uid="uid://2w36ib6s8jxd"]
 
 [ext_resource type="Texture2D" uid="uid://c8pg5o3r24x0d" path="res://assets/ColorFighter1Spritesheet.png" id="1_nxqte"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_pfmw4"]
+[ext_resource type="Script" path="res://scripts/color_fighter.gd" id="1_wcx42"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jeenu"]
 atlas = ExtResource("1_nxqte")
@@ -27,6 +26,22 @@ region = Rect2(650, 0, 130, 170)
 [sub_resource type="AtlasTexture" id="AtlasTexture_alb7t"]
 atlas = ExtResource("1_nxqte")
 region = Rect2(780, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnc6f"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(15860, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvlah"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(15990, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_648gw"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(16120, 0, 130, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csid0"]
+atlas = ExtResource("1_nxqte")
+region = Rect2(16250, 0, 130, 170)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_76pbd"]
 animations = [{
@@ -55,18 +70,34 @@ animations = [{
 "texture": SubResource("AtlasTexture_alb7t")
 }],
 "loop": true,
-"name": &"new_animation",
+"name": &"idle",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnc6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvlah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_648gw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_csid0")
+}],
+"loop": true,
+"name": &"punch1",
 "speed": 12.0
 }]
 
 [node name="ColorFighter" type="Node2D"]
+script = ExtResource("1_wcx42")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
-shape = SubResource("CircleShape2D_pfmw4")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Animations" type="AnimatedSprite2D" parent="."]
 position = Vector2(35, -80)
 sprite_frames = SubResource("SpriteFrames_76pbd")
-animation = &"new_animation"
+animation = &"idle"
+frame_progress = 0.73248
+
+[node name="Camera2D" type="Camera2D" parent="."]
