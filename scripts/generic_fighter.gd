@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 	pass
 
 func get_fighter_health():
-	return fighter_menu_choice.health
+	return 100 #fighter_menu_choice.health
 	
 func set_fighter(fighter): #This should replace the code in ready.
 	pass
